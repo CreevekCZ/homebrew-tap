@@ -1,8 +1,8 @@
 class Flimru < Formula
   desc "Interactive Flutter launcher with device selection and separate consoles"
   homepage "https://github.com/CreevekCZ/flimru"
-  url "https://github.com/CreevekCZ/flimru/releases/download/v0.1.0/flimru-v0.1.0-darwin-arm64.tar.gz"
-  sha256 "94793a09aa17de193eef89c379e32661cb5e49ab6708753042dc11c1dc32bdca"
+  url "https://github.com/CreevekCZ/flimru/releases/download/v0.2.0/flimru-v0.2.0-darwin-arm64.tar.gz"
+  sha256 "00ab920748fa089436779ff198f945c7c96ac2a458737d9d4c4ecf407ee713d7"
   license "MIT"
 
   depends_on arch: :arm64

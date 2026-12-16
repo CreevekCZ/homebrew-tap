@@ -1,8 +1,8 @@
 class Flimru < Formula
   desc "Interactive Flutter launcher with device selection and separate consoles"
   homepage "https://github.com/CreevekCZ/flimru"
-  url "https://github.com/CreevekCZ/flimru/releases/download/v0.2.0/flimru-v0.2.0-darwin-arm64.tar.gz"
-  sha256 "00ab920748fa089436779ff198f945c7c96ac2a458737d9d4c4ecf407ee713d7"
+  url "https://github.com/CreevekCZ/flimru/releases/download/v0.3.0/flimru-v0.3.0-darwin-arm64.tar.gz"
+  sha256 "16e0dbc7bc5eba67d09870c0c13c46d745b85c8420054ba8e4b97cbd1d2ba2c9"
   license "MIT"
 
   depends_on arch: :arm64
@@ -22,7 +22,14 @@ class Flimru < Formula
           "type": "dart",
           "request": "launch",
           "program": "lib/main.dart",
+          "preLaunchTask": "Verify setup",
         }],
+      }
+    JSON
+    (testpath/".vscode/tasks.json").write <<~JSON
+      {
+        "version": "2.0.0",
+        "tasks": [{"label": "Verify setup", "type": "process", "command": "/usr/bin/true"}]
       }
     JSON
     flutter = testpath/"flutter"
@@ -31,6 +38,9 @@ class Flimru < Formula
     output = shell_output("#{bin}/flimru #{testpath} --check --flutter #{flutter}")
     assert_match "1 launch configurations", output
     assert_match "Homebrew smoke test", output
+    refute_match "Cannot launch", output
+    history = shell_output("#{bin}/flimru session --project #{testpath} --state #{testpath}/state.json history")
+    assert_match '"runs": []', history
     assert_match "flimru #{version}", shell_output("#{bin}/flimru --version")
   end
 end
